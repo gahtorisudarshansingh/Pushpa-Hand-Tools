@@ -1100,7 +1100,7 @@ export const PRODUCTS: Product[] = [
     category: 'sledge-machinist',
     categoryLabel: 'Sledge Hammer',
     weightLabel: '1 kg – 5 kg Options',
-    weightGrams: 1000,
+    weightGrams: 1500,
     lengthLabel: '12 – 36 inch',
     handleType: 'Wooden',
     colour: 'Signature Pushpa Blue & Hardwood',

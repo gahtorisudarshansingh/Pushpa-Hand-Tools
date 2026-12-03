@@ -183,7 +183,7 @@ export function ProductCatalog({
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-[#0B1220] transition-colors hover:border-[#1E5BFF] hover:text-[#1E5BFF] dark:border-slate-700 dark:bg-[#111A2E] dark:text-slate-100 whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5 text-[#1E5BFF]" aria-hidden="true" />
-              <span>Official 75-SKU PDF</span>
+              <span>75-SKU Spec Guide</span>
             </button>
 
             {compareIds.length > 0 && (
@@ -198,11 +198,11 @@ export function ProductCatalog({
           </div>
         </div>
 
-        {/* Horizontal Scroll-Snap Category Tabs with Exact SKU Counts */}
+        {/* Category Tabs with Exact SKU Counts (Scrollable on Mobile, Clean Wrap on Desktop) */}
         <div
           role="tablist"
           aria-label="Filter products by category"
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-2"
+          className="no-scrollbar mt-8 flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           <button
             type="button"
@@ -316,19 +316,16 @@ export function ProductCatalog({
           <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111A2E]">
             <table
               data-testid="sku-spec-table"
-              className="w-full min-w-[1060px] border-collapse text-left text-xs"
+              className="w-full min-w-[960px] border-collapse text-left text-xs"
             >
               <thead>
                 <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-[#0B1220] dark:text-slate-400">
-                  <th scope="col" className="px-4 py-3.5">SKU</th>
-                  <th scope="col" className="px-4 py-3.5">Product & Photo</th>
-                  <th scope="col" className="px-4 py-3.5">Category</th>
-                  <th scope="col" className="px-4 py-3.5">Material & Build</th>
-                  <th scope="col" className="px-4 py-3.5">Weight & Size</th>
-                  <th scope="col" className="px-4 py-3.5">Complete Specifications</th>
-                  <th scope="col" className="px-4 py-3.5">MOQ & Warranty</th>
-                  <th scope="col" className="px-4 py-3.5">B2C / B2B Rate</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Actions</th>
+                  <th scope="col" className="w-[74px] px-3 py-3.5">SKU</th>
+                  <th scope="col" className="w-[230px] px-3 py-3.5">Product & Photo</th>
+                  <th scope="col" className="w-[145px] px-3 py-3.5">Category & Weight</th>
+                  <th scope="col" className="px-3 py-3.5">Complete Specifications</th>
+                  <th scope="col" className="w-[135px] px-3 py-3.5">MOQ & Rate</th>
+                  <th scope="col" className="w-[175px] px-3 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -340,16 +337,16 @@ export function ProductCatalog({
                       data-testid="sku-spec-row"
                       className="transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#16223A]/60"
                     >
-                      <td className="px-4 py-3.5 align-top font-bold whitespace-nowrap text-[#1E5BFF] tabular-nums dark:text-[#60A5FA]">
+                      <td className="px-3 py-3.5 align-top font-bold whitespace-nowrap text-[#1E5BFF] tabular-nums dark:text-[#60A5FA]">
                         {product.sku}
                       </td>
-                      <td className="px-4 py-3.5 align-top">
-                        <div className="flex items-start gap-3">
+                      <td className="px-3 py-3.5 align-top">
+                        <div className="flex items-start gap-2.5">
                           <button
                             type="button"
                             onClick={() => onQuickView(product)}
                             aria-label={`View specs for ${product.name}`}
-                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-[#EEF2F7] p-1 dark:border-slate-700 dark:bg-[#16223A]"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-[#EEF2F7] p-1 dark:border-slate-700 dark:bg-[#16223A]"
                           >
                             <img
                               src={product.images[0]}
@@ -359,7 +356,7 @@ export function ProductCatalog({
                               className="max-h-full max-w-full object-contain"
                             />
                           </button>
-                          <div className="min-w-[160px]">
+                          <div className="min-w-0">
                             <button
                               type="button"
                               onClick={() => onQuickView(product)}
@@ -367,30 +364,31 @@ export function ProductCatalog({
                             >
                               {product.name}
                             </button>
-                            <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                              {product.colour} · {product.images.length} photo
+                            <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                              {product.material}
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-slate-400">
+                              {product.images.length} photo
                               {product.images.length === 1 ? '' : 's'}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 align-top text-slate-600 dark:text-slate-300">
-                        <div>{product.categoryLabel}</div>
-                        <div className="mt-0.5 text-[11px] text-slate-400">{product.handleType}</div>
-                      </td>
-                      <td className="max-w-[170px] px-4 py-3.5 align-top text-slate-700 dark:text-slate-200">
-                        {product.material}
-                      </td>
-                      <td className="px-4 py-3.5 align-top whitespace-nowrap tabular-nums text-slate-700 dark:text-slate-200">
-                        <div className="font-semibold">{product.weightLabel}</div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      <td className="px-3 py-3.5 align-top tabular-nums">
+                        <div className="font-semibold text-[#0B1220] dark:text-slate-100">
+                          {product.weightLabel}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
                           {product.lengthLabel}
                         </div>
+                        <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                          {product.categoryLabel}
+                        </div>
                       </td>
-                      <td className="max-w-[290px] px-4 py-3.5 align-top">
-                        <dl className="space-y-0.5 text-[11px] leading-snug">
+                      <td className="px-3 py-3.5 align-top">
+                        <dl className="grid grid-cols-1 gap-x-4 gap-y-0.5 text-[11px] leading-snug xl:grid-cols-2">
                           {product.specs.map((spec) => (
-                            <div key={`${product.id}-${spec.label}`} className="flex gap-1.5">
+                            <div key={`${product.id}-${spec.label}`} className="flex gap-1">
                               <dt className="shrink-0 font-semibold text-slate-500 dark:text-slate-400">
                                 {spec.label}:
                               </dt>
@@ -399,23 +397,19 @@ export function ProductCatalog({
                           ))}
                         </dl>
                       </td>
-                      <td className="px-4 py-3.5 align-top whitespace-nowrap tabular-nums">
-                        <div className="font-semibold text-[#0B1220] dark:text-white">
-                          {product.moq}
-                        </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                          {product.warranty}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 align-top whitespace-nowrap tabular-nums">
+                      <td className="px-3 py-3.5 align-top whitespace-nowrap tabular-nums">
                         <div className="font-bold text-[#0B1220] dark:text-white">
                           B2C {formatInr(product.retailPriceInr)}
                         </div>
                         <div className="mt-0.5 font-semibold text-[#1E5BFF] dark:text-[#60A5FA]">
                           B2B {formatInr(product.wholesalePriceInr)}/pc
                         </div>
+                        <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                          MOQ: {product.moq}
+                        </div>
+                        <div className="text-[11px] text-slate-400">{product.warranty}</div>
                       </td>
-                      <td className="px-4 py-3.5 align-top text-right">
+                      <td className="px-3 py-3.5 align-top text-right">
                         <div className="flex flex-col items-end gap-1.5">
                           <div className="flex items-center gap-1.5">
                             <button
@@ -568,27 +562,33 @@ export function ProductCatalog({
                           </span>
                         </div>
 
-                        {/* Inline Official Technical Specs Preview */}
+                        {/* Inline Official Technical Specs Preview (Deduplicated) */}
                         <dl className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
                           <div className="flex items-baseline justify-between gap-2">
-                            <dt className="shrink-0 text-slate-500 dark:text-slate-400">Material</dt>
+                            <dt className="shrink-0 text-slate-500 dark:text-slate-400">Build</dt>
                             <dd className="truncate text-right font-medium text-[#0B1220] dark:text-slate-200">
                               {product.material}
                             </dd>
                           </div>
-                          {product.specs.slice(0, 3).map((spec) => (
-                            <div
-                              key={`${product.id}-${spec.label}`}
-                              className="flex items-baseline justify-between gap-2"
-                            >
-                              <dt className="shrink-0 text-slate-500 dark:text-slate-400">
-                                {spec.label}
-                              </dt>
-                              <dd className="truncate text-right font-medium text-[#0B1220] tabular-nums dark:text-slate-200">
-                                {spec.value}
-                              </dd>
-                            </div>
-                          ))}
+                          {product.specs
+                            .filter((spec) => {
+                              const key = spec.label.toLowerCase();
+                              return key !== 'material' && key !== 'warranty' && key !== 'origin';
+                            })
+                            .slice(0, 3)
+                            .map((spec) => (
+                              <div
+                                key={`${product.id}-${spec.label}`}
+                                className="flex items-baseline justify-between gap-2"
+                              >
+                                <dt className="shrink-0 text-slate-500 dark:text-slate-400">
+                                  {spec.label}
+                                </dt>
+                                <dd className="truncate text-right font-medium text-[#0B1220] tabular-nums dark:text-slate-200">
+                                  {spec.value}
+                                </dd>
+                              </div>
+                            ))}
                           <div className="flex items-baseline justify-between gap-2">
                             <dt className="shrink-0 text-slate-500 dark:text-slate-400">Warranty</dt>
                             <dd className="truncate text-right font-medium text-[#0B1220] dark:text-slate-200">

@@ -56,8 +56,16 @@ test('filterProducts filters accurately by category, weight, handle, SKU number,
     handle: 'Head Only',
     query: '',
   });
-  assert.equal(headsOnly.length, 6);
+  assert.equal(headsOnly.length, 9);
   assert.ok(headsOnly.every((p) => p.handleType === 'Head Only'));
+
+  const forgedHeadsCat = filterProducts(PRODUCTS, {
+    category: 'forged-heads',
+    weight: 'all',
+    handle: 'Head Only',
+    query: '',
+  });
+  assert.equal(forgedHeadsCat.length, 6);
 
   // Search inside technical specifications (hardness, string length, SKU code, tip type)
   const hrcMatches = filterProducts(PRODUCTS, {

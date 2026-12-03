@@ -114,7 +114,7 @@ export function B2BSection({ prefilledProduct }: B2BSectionProps) {
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0B1220] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1E5BFF] dark:bg-[#1E5BFF] dark:hover:bg-[#1545cc] whitespace-nowrap"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download Official 75-SKU PDF Catalogue</span>
+            <span>Download 75-SKU Spec Catalogue</span>
           </button>
         </div>
 

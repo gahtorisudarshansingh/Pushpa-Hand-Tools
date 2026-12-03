@@ -304,7 +304,7 @@ export function HeroSection({
                       className="inline-flex min-h-[50px] items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-white/40 hover:bg-white/10 whitespace-nowrap"
                     >
                       <Download className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-                      <span>Official 75-SKU PDF</span>
+                      <span>75-SKU Spec Guide</span>
                     </button>
                   </>
                 ) : (
@@ -332,22 +332,28 @@ export function HeroSection({
           </AnimatePresence>
 
           {/* Architectural Engineering Metrics Row (Clean Hairline Dividers, Tabular Figures) */}
-          <dl className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-white/12 pt-6">
+          <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-white/12 pt-6 sm:gap-4">
             <div>
-              <dt className="text-[11px] font-medium text-slate-400">Factory Range</dt>
-              <dd className="mt-1 font-stat text-2xl font-bold tracking-wide text-white tabular-nums sm:text-3xl">
+              <dt className="text-[11px] font-medium whitespace-nowrap text-slate-400">
+                Factory Range
+              </dt>
+              <dd className="mt-1 font-stat text-xl font-bold tracking-wide whitespace-nowrap text-white tabular-nums sm:text-3xl">
                 75 SKUs
               </dd>
             </div>
-            <div className="border-l border-white/12 pl-4">
-              <dt className="text-[11px] font-medium text-slate-400">Drop-Forged Face</dt>
-              <dd className="mt-1 font-stat text-2xl font-bold tracking-wide text-white tabular-nums sm:text-3xl">
+            <div className="border-l border-white/12 pl-3 sm:pl-4">
+              <dt className="text-[11px] font-medium whitespace-nowrap text-slate-400">
+                Forged Face
+              </dt>
+              <dd className="mt-1 font-stat text-xl font-bold tracking-wide whitespace-nowrap text-white tabular-nums sm:text-3xl">
                 50–56 HRC
               </dd>
             </div>
-            <div className="border-l border-white/12 pl-4">
-              <dt className="text-[11px] font-medium text-slate-400">Jalandhar Forge</dt>
-              <dd className="mt-1 font-stat text-2xl font-bold tracking-wide text-white tabular-nums sm:text-3xl">
+            <div className="border-l border-white/12 pl-3 sm:pl-4">
+              <dt className="text-[11px] font-medium whitespace-nowrap text-slate-400">
+                Jalandhar Forge
+              </dt>
+              <dd className="mt-1 font-stat text-xl font-bold tracking-wide whitespace-nowrap text-white tabular-nums sm:text-3xl">
                 Est. 1990
               </dd>
             </div>
@@ -493,21 +499,21 @@ export function HeroSection({
             </div>
 
             {/* Active Tool Title + Audience-Reactive Pricing & Quick Actions */}
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div className="min-w-0">
-                <h2 className="truncate font-display text-lg font-bold text-white sm:text-xl">
+            <div className="space-y-3">
+              <div>
+                <h2 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
                   {activeTool.name}
                 </h2>
-                <p className="mt-0.5 truncate text-xs text-slate-400">
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
                   {activeTool.material} · {activeTool.colour}
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onQuickView(activeTool)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/18 bg-white/[0.04] px-3 text-xs font-semibold text-white transition-colors hover:border-[#1E5BFF] hover:bg-[#1E5BFF]/20 whitespace-nowrap"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/18 bg-white/[0.04] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#1E5BFF] hover:bg-[#1E5BFF]/20 whitespace-nowrap"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Full Specs</span>
@@ -515,7 +521,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={() => onAddToCart(activeTool, isB2B ? 'b2b' : 'b2c')}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1E5BFF] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#1545cc] whitespace-nowrap"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1E5BFF] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1545cc] whitespace-nowrap"
                 >
                   <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isB2B ? `Add B2B (${activeTool.b2bMoq})` : 'Add to Cart'}</span>
