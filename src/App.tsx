@@ -56,9 +56,9 @@ export default function App() {
 
   // Product Comparison (pre-loaded with Pushpa's 3 flagship hammers so the comparative table is immediately actionable)
   const [compareIds, setCompareIds] = useState<string[]>([
-    'pushpa-cross-pein-1kg',
-    'pushpa-ball-peen-wooden',
-    'pushpa-sledge-hammer-1kg',
+    'wooden-handle-cross-pein-hammer',
+    'ball-pein-hammer-with-wooden-handle',
+    'sledge-hammer-with-wooden-handle',
   ]);
 
   // Dual B2C & B2B Cart
@@ -156,6 +156,7 @@ export default function App() {
             language={language}
             onLanguageChange={setLanguage}
             onQuickView={setQuickViewProduct}
+            onAddToCart={handleAddToCart}
             onJumpToQuote={handleJumpToQuote}
           />
 

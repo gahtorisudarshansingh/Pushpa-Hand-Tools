@@ -34,12 +34,18 @@ export function filterProducts(products: Product[], filters: ProductFilterState)
       const searchable = [
         product.name,
         product.sku,
+        `#${String(product.skuNumber).padStart(2, '0')}`,
         product.categoryLabel,
         product.weightLabel,
+        product.lengthLabel,
         product.handleType,
+        product.material,
         product.colour,
+        product.warranty,
+        product.moq,
         ...product.features,
         ...product.bestFor,
+        ...product.specs.flatMap((s) => [s.label, s.value]),
       ]
         .join(' ')
         .toLowerCase();
@@ -72,7 +78,7 @@ export function recommendHammer(
   answers: BuyingGuideAnswers,
 ): HammerRecommendation {
   const hammerProducts = products.filter((p) =>
-    ['cross-pein', 'ball-peen', 'sledge', 'machinist-heads', 'claw'].includes(p.category),
+    ['claw-carpenter', 'sledge-machinist', 'forged-heads'].includes(p.category),
   );
 
   const scored = hammerProducts.map((product) => {
@@ -80,18 +86,25 @@ export function recommendHammer(
 
     // 1. Primary work match
     if (answers.workType === 'carpentry') {
-      if (product.id === 'pushpa-cross-pein-1kg') score += 5;
-      if (product.id === 'pushpa-claw-hammer-fiber') score += 4;
+      if (product.id === 'wooden-handle-cross-pein-hammer') score += 6;
+      if (product.id === 'wooden-claw-hammer') score += 5;
+      if (product.id === 'fiber-handle-n-claw-hammer') score += 4;
+      if (product.id === 'claw-hammer-steel-shaft') score += 4;
     } else if (answers.workType === 'metalwork') {
-      if (product.id === 'pushpa-ball-peen-wooden') score += 5;
-      if (product.id === 'pushpa-machinist-head') score += 4;
-      if (product.id === 'pushpa-chipping-hammer') score += 3;
+      if (product.id === 'ball-pein-hammer-with-wooden-handle') score += 6;
+      if (product.id === 'ball-peen-hammers') score += 5;
+      if (product.id === 'machinist-hammer-head') score += 5;
+      if (product.id === 'wooden-handle-machinist-hammer') score += 4;
+      if (product.id === 'chipping-hammer-with-handle') score += 3;
     } else if (answers.workType === 'demolition') {
-      if (product.id === 'pushpa-sledge-hammer-1kg') score += 5;
-      if (product.id === 'pushpa-fiber-sledge-heavy') score += 5;
+      if (product.id === 'sledge-hammer-with-wooden-handle') score += 6;
+      if (product.id === 'fiber-handle-sledge-hammer') score += 6;
+      if (product.id === 'double-face-sledge-hammer') score += 5;
+      if (product.id === 'sledge-hammer-pipe-handle') score += 4;
     } else if (answers.workType === 'home-diy') {
-      if (product.id === 'pushpa-claw-hammer-fiber') score += 5;
-      if (product.id === 'pushpa-cross-pein-1kg') score += 4;
+      if (product.id === 'fiber-handle-n-claw-hammer') score += 6;
+      if (product.id === 'wooden-claw-hammer') score += 5;
+      if (product.id === 'wooden-handle-cross-pein-hammer') score += 4;
     }
 
     // 2. Power / weight match
@@ -103,6 +116,9 @@ export function recommendHammer(
     if (answers.gripPreference === 'wood' && product.handleType === 'Wooden') score += 4;
     if (answers.gripPreference === 'fiber-steel' && product.handleType === 'Fiber / Steel') score += 4;
     if (answers.gripPreference === 'head-only' && product.handleType === 'Head Only') score += 7;
+
+    // Slight tie-breaker for featured flagship tools
+    if (product.featured) score += 0.5;
 
     return { product, score };
   });

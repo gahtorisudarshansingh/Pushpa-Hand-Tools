@@ -1,24 +1,31 @@
 /**
- * Generates and downloads a crisp, print-ready Pushpa Hand Tools product
- * specification catalogue sheet (.html file that opens/prints cleanly to PDF)
- * without triggering blocked popups (window.open).
- *
- * Replace with a direct link to your official PDF file once uploaded to /public/.
+ * Triggers direct download of the official 29-page Pushpa Hand Tools
+ * 75-SKU Technical Guide PDF stored in /public/assets/aistudio/,
+ * plus provides a printable HTML master spec sheet generator for all 75 SKUs.
  */
 
-import { PRODUCTS } from '../data/products';
+import { OFFICIAL_CATALOGUE_PDF_URL, PRODUCTS } from '../data/products';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export function downloadProductCatalogue(): void {
+  const anchor = document.createElement('a');
+  anchor.href = OFFICIAL_CATALOGUE_PDF_URL;
+  anchor.download = 'Pushpa-Hand-Tools-Complete-75-SKU-Specifications.pdf';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+}
+
+export function downloadMasterSpecSheetHtml(): void {
   const rows = PRODUCTS.map(
     (p) => `
       <tr>
         <td><strong>${p.sku}</strong></td>
-        <td>${p.name}</td>
-        <td>${p.categoryLabel}</td>
+        <td><strong>${p.name}</strong><div style="color:#475569;font-size:11px;margin-top:2px;">${p.categoryLabel}</div></td>
+        <td>${p.material}</td>
         <td>${p.weightLabel}</td>
         <td>${p.lengthLabel}</td>
-        <td>${p.handleType}</td>
+        <td>${p.specs.map((s) => `${s.label}: ${s.value}`).join(' · ')}</td>
         <td>${p.moq}</td>
         <td>${p.indicativePrice}</td>
       </tr>`,
@@ -28,24 +35,24 @@ export function downloadProductCatalogue(): void {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Pushpa Hand Tools — Trade & Product Catalogue</title>
+  <title>Pushpa Hand Tools — Complete 75-SKU Technical Specification Sheet</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0B1220; margin: 32px; }
-    header { border-bottom: 3px solid #1E5BFF; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
-    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
-    .sub { color: #475569; font-size: 13px; margin-top: 4px; }
-    .meta { text-align: right; font-size: 12px; color: #334155; line-height: 1.5; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { background: #0B1220; color: #fff; text-align: left; padding: 10px 8px; }
-    td { border-bottom: 1px solid #E2E8F0; padding: 9px 8px; vertical-align: top; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0B1220; margin: 28px; }
+    header { border-bottom: 3px solid #1E5BFF; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .sub { color: #475569; font-size: 12px; margin-top: 4px; }
+    .meta { text-align: right; font-size: 11px; color: #334155; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th { background: #0B1220; color: #fff; text-align: left; padding: 8px 6px; }
+    td { border-bottom: 1px solid #E2E8F0; padding: 7px 6px; vertical-align: top; }
     tr:nth-child(even) td { background: #F8FAFC; }
-    footer { margin-top: 24px; font-size: 11px; color: #64748B; border-top: 1px solid #CBD5E1; padding-top: 12px; }
+    footer { margin-top: 20px; font-size: 11px; color: #64748B; border-top: 1px solid #CBD5E1; padding-top: 10px; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>PUSHPA HAND TOOLS — OFFICIAL PRODUCT CATALOGUE</h1>
+      <h1>PUSHPA HAND TOOLS — COMPLETE 75-SKU SPECIFICATION GUIDE</h1>
       <div class="sub">${SITE_CONFIG.taglinePrimary} · Drop-Forged in Jalandhar, Punjab (Est. ${SITE_CONFIG.foundingYear})</div>
     </div>
     <div class="meta">
@@ -59,10 +66,10 @@ export function downloadProductCatalogue(): void {
       <tr>
         <th>SKU</th>
         <th>Product Name</th>
-        <th>Category</th>
+        <th>Material</th>
         <th>Weight</th>
-        <th>Size</th>
-        <th>Handle</th>
+        <th>Length / Size</th>
+        <th>Full Factory Specifications</th>
         <th>MOQ</th>
         <th>Indicative Rate</th>
       </tr>
@@ -70,7 +77,7 @@ export function downloadProductCatalogue(): void {
     <tbody>${rows}</tbody>
   </table>
   <footer>
-    *Indicative listing reference rates only. Final trade quotation depends on specification, order volume, GST (18%), and freight. Open this file in any browser and press Print → Save as PDF to share with your procurement team.
+    *All 75 Pushpa Hand Tools SKUs listed. Trade quotations issued with 18% GST tax invoice & E-Way bill.
   </footer>
 </body>
 </html>`;
@@ -79,7 +86,7 @@ export function downloadProductCatalogue(): void {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'Pushpa-Hand-Tools-Catalogue-Jalandhar.html';
+  anchor.download = 'Pushpa-Hand-Tools-75-SKU-Spec-Sheet.html';
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);

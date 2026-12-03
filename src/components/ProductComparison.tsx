@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
-import { PRODUCTS, type Product } from '../data/products';
+import { PRODUCT_CATEGORIES, PRODUCTS, type Product } from '../data/products';
 import { formatInr, MAX_COMPARE_ITEMS, type CartItemMode } from '../utils/cartLogic';
 
 interface ProductComparisonProps {
@@ -17,17 +17,18 @@ interface SpecRow {
   getValue: (p: Product) => string;
 }
 
-const SPEC_ROWS: SpecRow[] = [
+const CORE_SPEC_ROWS: SpecRow[] = [
   { key: 'sku', label: 'SKU Code', getValue: (p) => p.sku },
   { key: 'category', label: 'Category', getValue: (p) => p.categoryLabel },
-  { key: 'weight', label: 'Head Weight', getValue: (p) => p.weightLabel },
+  { key: 'weight', label: 'Weight / Range', getValue: (p) => p.weightLabel },
   { key: 'length', label: 'Handle Length / Size', getValue: (p) => p.lengthLabel },
   { key: 'handleType', label: 'Handle Type', getValue: (p) => p.handleType },
   { key: 'material', label: 'Material & Forging', getValue: (p) => p.material },
   { key: 'colour', label: 'Colour / Finish', getValue: (p) => p.colour },
+  { key: 'warranty', label: 'Warranty', getValue: (p) => p.warranty },
+  { key: 'moq', label: 'B2B MOQ', getValue: (p) => p.moq },
   { key: 'origin', label: 'Origin', getValue: (p) => p.origin },
   { key: 'unspsc', label: 'UNSPSC Code', getValue: (p) => p.unspsc },
-  { key: 'moq', label: 'B2B MOQ', getValue: (p) => `${p.b2bMoq} pcs` },
   {
     key: 'retail',
     label: 'B2C Retail Price',
@@ -39,6 +40,30 @@ const SPEC_ROWS: SpecRow[] = [
     getValue: (p) => `${formatInr(p.wholesalePriceInr)} / pc (+18% GST)`,
   },
 ];
+
+const CORE_LABELS_LOWER = new Set([
+  'sku code',
+  'category',
+  'weight',
+  'head weight',
+  'weight / range',
+  'handle length',
+  'handle length / size',
+  'handle type',
+  'material',
+  'material & forging',
+  'colour',
+  'color',
+  'colour / finish',
+  'warranty',
+  'moq',
+  'minimum order quantity',
+  'origin',
+  'country of origin',
+  'unspsc code',
+  'brand',
+  'brand name',
+]);
 
 export function ProductComparison({
   compareIds,
@@ -58,10 +83,43 @@ export function ProductComparison({
     [compareIds],
   );
 
-  const availableToAdd = useMemo(
-    () => PRODUCTS.filter((p) => !compareIds.includes(p.id)),
+  const groupedAvailable = useMemo(
+    () =>
+      PRODUCT_CATEGORIES.map((cat) => ({
+        category: cat,
+        items: PRODUCTS.filter((p) => p.category === cat.id && !compareIds.includes(p.id)),
+      })).filter((group) => group.items.length > 0),
     [compareIds],
   );
+
+  // Dynamically append additional PDF technical specs present across compared SKUs
+  const allSpecRows = useMemo<SpecRow[]>(() => {
+    const extraLabels: string[] = [];
+    const seen = new Set<string>(CORE_LABELS_LOWER);
+
+    for (const prod of comparedProducts) {
+      for (const spec of prod.specs) {
+        const key = spec.label.trim().toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          extraLabels.push(spec.label);
+        }
+      }
+    }
+
+    const extraRows: SpecRow[] = extraLabels.map((label) => ({
+      key: `extra-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      label,
+      getValue: (p: Product) => {
+        const match = p.specs.find(
+          (s) => s.label.trim().toLowerCase() === label.trim().toLowerCase(),
+        );
+        return match ? match.value : '—';
+      },
+    }));
+
+    return [...CORE_SPEC_ROWS, ...extraRows];
+  }, [comparedProducts]);
 
   const handleAddFromDropdown = () => {
     if (!selectedToAdd) return;
@@ -79,38 +137,42 @@ export function ProductComparison({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#1E5BFF] uppercase">
-              Side-by-Side Technical Spec Comparison
+              Side-by-Side 75-SKU Technical Comparison
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0B1220] dark:text-white sm:text-4xl">
               Compare Pushpa tools head-to-head
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              Select up to {MAX_COMPARE_ITEMS} tools from our inventory to inspect head weight, handle length, forged steel grade, MOQ, and B2C vs B2B pricing side by side.
+              Select up to {MAX_COMPARE_ITEMS} tools from all {PRODUCTS.length} Pushpa SKUs to inspect weight, handle length, forged steel grade, hardness, warranty, MOQ, and B2C vs B2B pricing side by side.
             </p>
           </div>
 
-          {/* Add Tool From Inventory Control */}
+          {/* Add Tool From Categorized 75-SKU Inventory Control */}
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
               <label htmlFor="compare-inventory-select" className="sr-only">
-                Select tool from inventory to compare
+                Select tool from 75-SKU inventory to compare
               </label>
               <select
                 id="compare-inventory-select"
                 value={selectedToAdd}
                 onChange={(e) => setSelectedToAdd(e.target.value)}
-                disabled={availableToAdd.length === 0}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-3.5 pr-9 text-sm text-[#0B1220] dark:border-slate-700 dark:bg-[#111A2E] dark:text-slate-100 sm:w-80"
+                disabled={groupedAvailable.length === 0}
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-3.5 pr-9 text-sm text-[#0B1220] dark:border-slate-700 dark:bg-[#111A2E] dark:text-slate-100 sm:w-88"
               >
                 <option value="">
                   {compareIds.length >= MAX_COMPARE_ITEMS
-                    ? 'Replace oldest slot with...'
-                    : 'Add tool from inventory...'}
+                    ? 'Replace oldest slot from 75 SKUs...'
+                    : 'Add from all 75 SKUs...'}
                 </option>
-                {availableToAdd.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name} ({item.weightLabel})
-                  </option>
+                {groupedAvailable.map(({ category, items }) => (
+                  <optgroup key={category.id} label={`${category.name} (${category.skuTotal})`}>
+                    {items.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        [{item.sku}] {item.name} — {item.weightLabel}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
               <button
@@ -165,14 +227,14 @@ export function ProductComparison({
               No tools selected for comparison yet
             </p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Click “Compare” on any product card above, or pick tools using the inventory dropdown.
+              Click “Compare” on any of the 75 SKUs above, or pick tools using the categorized inventory dropdown.
             </p>
             <button
               type="button"
               onClick={() => {
-                onToggleCompare('pushpa-cross-pein-1kg');
-                onToggleCompare('pushpa-ball-peen-wooden');
-                onToggleCompare('pushpa-sledge-hammer-1kg');
+                onToggleCompare('wooden-handle-cross-pein-hammer');
+                onToggleCompare('ball-pein-hammer-with-wooden-handle');
+                onToggleCompare('sledge-hammer-with-wooden-handle');
               }}
               className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1E5BFF] px-5 text-sm font-semibold text-white hover:bg-[#1545cc]"
             >
@@ -189,7 +251,7 @@ export function ProductComparison({
                 <tr className="border-b border-slate-200 dark:border-slate-800">
                   <th
                     scope="col"
-                    className="w-48 bg-[#F8FAFC] p-5 align-bottom text-xs font-semibold tracking-wider text-slate-500 uppercase dark:bg-[#0D1526] dark:text-slate-400"
+                    className="w-52 bg-[#F8FAFC] p-5 align-bottom text-xs font-semibold tracking-wider text-slate-500 uppercase dark:bg-[#0D1526] dark:text-slate-400"
                   >
                     Specification
                   </th>
@@ -200,7 +262,7 @@ export function ProductComparison({
                       className="min-w-[210px] border-l border-slate-200 p-5 align-top dark:border-slate-800"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        <span className="text-xs font-semibold text-[#1E5BFF] tabular-nums dark:text-[#60A5FA]">
                           {product.sku}
                         </span>
                         <button
@@ -256,7 +318,7 @@ export function ProductComparison({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {SPEC_ROWS.map((row) => {
+                {allSpecRows.map((row) => {
                   const values = comparedProducts.map((p) => row.getValue(p));
                   const allEqual = values.every((v) => v === values[0]);
                   const isDiffRow = comparedProducts.length > 1 && !allEqual;

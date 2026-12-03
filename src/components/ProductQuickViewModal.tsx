@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeftRight,
@@ -8,7 +8,7 @@ import {
   ShoppingCart,
   X,
 } from 'lucide-react';
-import type { Product } from '../data/products';
+import type { Product, ProductSpec } from '../data/products';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { formatInr, type CartItemMode } from '../utils/cartLogic';
 import { buildWhatsAppLink } from '../utils/catalogLogic';
@@ -45,24 +45,44 @@ export function ProductQuickViewModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [product, onClose]);
 
+  const fullSpecs = useMemo<ProductSpec[]>(() => {
+    if (!product) return [];
+    const seen = new Set<string>();
+    const combined: ProductSpec[] = [];
+
+    const addUnique = (label: string, value: string) => {
+      const key = label.trim().toLowerCase();
+      if (!value || seen.has(key)) return;
+      seen.add(key);
+      combined.push({ label, value });
+    };
+
+    addUnique('SKU Code', product.sku);
+    addUnique('Category', product.categoryLabel);
+    // Include every single factory spec from the official 75-SKU PDF first
+    for (const spec of product.specs) {
+      addUnique(spec.label, spec.value);
+    }
+    // Append canonical metadata if not already listed under the exact same label
+    addUnique('Material', product.material);
+    addUnique('Weight / Range', product.weightLabel);
+    addUnique('Size / Length', product.lengthLabel);
+    addUnique('Handle Type', product.handleType);
+    addUnique('Colour / Finish', product.colour);
+    addUnique('Warranty', product.warranty);
+    addUnique('MOQ', product.moq);
+    addUnique('UNSPSC Code', product.unspsc);
+    addUnique('Country of Origin', product.origin);
+
+    return combined;
+  }, [product]);
+
   if (!product) return null;
 
   const waUrl = buildWhatsAppLink(
     SITE_CONFIG.whatsappNumber,
-    `Hello Pushpa Hand Tools, I would like to enquire about ${product.name} (SKU: ${product.sku}, Weight: ${product.weightLabel}). Please share pricing & dispatch details.`,
+    `Hello Pushpa Hand Tools, I would like to enquire about ${product.name} (${product.sku}, Weight: ${product.weightLabel}). Please share pricing & dispatch details.`,
   );
-
-  const specs = [
-    { label: 'SKU Code', value: product.sku },
-    { label: 'Material', value: product.material },
-    { label: 'Weight / Range', value: product.weightLabel },
-    { label: 'Size / Length', value: product.lengthLabel },
-    { label: 'Handle Type', value: product.handleType },
-    { label: 'Colour / Finish', value: product.colour },
-    { label: 'Country of Origin', value: product.origin },
-    { label: 'UNSPSC Code', value: product.unspsc },
-    { label: 'MOQ', value: product.moq },
-  ];
 
   return (
     <AnimatePresence>
@@ -96,26 +116,34 @@ export function ProductQuickViewModal({
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Left: Studio Gallery */}
+          {/* Left: Studio Multi-Angle Gallery */}
           <div className="flex flex-col justify-between bg-[#EEF2F7] p-6 dark:bg-[#16223A] md:col-span-5">
-            <div className="flex h-64 items-center justify-center sm:h-72">
-              <img
-                src={product.images[selectedImage] ?? product.images[0]}
-                alt={`${product.name} view ${selectedImage + 1}`}
-                referrerPolicy="no-referrer"
-                className="max-h-60 w-auto max-w-[90%] object-contain drop-shadow-[0_16px_26px_rgba(11,18,32,0.25)]"
-              />
+            <div>
+              <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500 tabular-nums dark:text-slate-400">
+                <span>{product.sku}</span>
+                <span>
+                  Angle {selectedImage + 1} / {product.images.length}
+                </span>
+              </div>
+              <div className="flex h-64 items-center justify-center sm:h-72">
+                <img
+                  src={product.images[selectedImage] ?? product.images[0]}
+                  alt={`${product.name} view ${selectedImage + 1}`}
+                  referrerPolicy="no-referrer"
+                  className="max-h-60 w-auto max-w-[90%] object-contain drop-shadow-[0_16px_26px_rgba(11,18,32,0.25)]"
+                />
+              </div>
             </div>
 
             {product.images.length > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 {product.images.map((img, idx) => (
                   <button
                     key={img}
                     type="button"
                     onClick={() => setSelectedImage(idx)}
                     aria-label={`View image ${idx + 1} of ${product.name}`}
-                    className={`flex h-14 w-14 items-center justify-center rounded-lg border bg-white p-1.5 transition-colors dark:bg-[#0B1220] ${
+                    className={`flex h-13 w-13 items-center justify-center rounded-lg border bg-white p-1 transition-colors dark:bg-[#0B1220] ${
                       selectedImage === idx
                         ? 'border-[#1E5BFF] ring-2 ring-[#1E5BFF]/30'
                         : 'border-slate-200 hover:border-slate-400 dark:border-slate-700'
@@ -128,7 +156,7 @@ export function ProductQuickViewModal({
             )}
           </div>
 
-          {/* Right: Technical Spec Sheet & Dual Cart CTAs */}
+          {/* Right: Complete Technical Spec Sheet & Dual Cart CTAs */}
           <div className="flex flex-col justify-between p-6 md:col-span-7">
             <div>
               <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -162,11 +190,11 @@ export function ProductQuickViewModal({
                 {product.description}
               </p>
 
-              <ul className="mt-4 space-y-1.5">
+              <ul className="mt-3.5 space-y-1.5">
                 {product.features.map((feat) => (
                   <li
                     key={feat}
-                    className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200"
+                    className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm"
                   >
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1E5BFF]" aria-hidden="true" />
                     <span>{feat}</span>
@@ -174,19 +202,27 @@ export function ProductQuickViewModal({
                 ))}
               </ul>
 
-              <dl className="mt-5 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-slate-200 pt-4 text-xs dark:border-slate-800 sm:grid-cols-2">
-                {specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="flex flex-col border-b border-slate-100 pb-1.5 dark:border-slate-800/80"
-                  >
-                    <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
-                    <dd className="mt-0.5 font-semibold text-[#0B1220] tabular-nums dark:text-slate-100">
-                      {spec.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                <h4 className="text-[11px] font-bold tracking-[0.12em] text-[#1E5BFF] uppercase">
+                  Complete Technical Specifications ({fullSpecs.length} Parameters)
+                </h4>
+                <dl
+                  data-testid="quickview-spec-list"
+                  className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2"
+                >
+                  {fullSpecs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="flex flex-col border-b border-slate-100 pb-1.5 dark:border-slate-800/80"
+                    >
+                      <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0B1220] tabular-nums dark:text-slate-100">
+                        {spec.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
 
             <div className="mt-6 space-y-2.5 border-t border-slate-200 pt-5 dark:border-slate-800">

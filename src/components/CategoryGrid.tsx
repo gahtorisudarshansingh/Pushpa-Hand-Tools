@@ -15,13 +15,13 @@ export function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.14em] text-[#1E5BFF] uppercase">
-            Complete Tool Lineup
+            Complete 75-SKU Factory Directory
           </p>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0B1220] dark:text-white sm:text-4xl">
-            Forged across eight industrial tool lines
+            75 verified SKUs across eight industrial tool lines
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-            From our signature blue-head Cross Pein and Sledge hammers to workshop pliers, heavy pipe wrenches, chisels, and masonry tools — click any category to filter the catalogue.
+            Every hammer, forged head, plumb bob, wrench, chisel, screwdriver set, and agricultural implement we forge in Jalandhar — click any category to inspect all SKUs and full factory specs.
           </p>
         </div>
 

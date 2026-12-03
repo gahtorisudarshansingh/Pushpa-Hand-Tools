@@ -29,16 +29,18 @@ export function SearchModal({ open, onClose, onQuickView, onAddToCart }: SearchM
     };
   }, [open, onClose]);
 
-  const results = useMemo(
+  const allMatches = useMemo(
     () =>
       filterProducts(PRODUCTS, {
         category: 'all',
         weight: 'all',
         handle: 'all',
         query,
-      }).slice(0, 6),
+      }),
     [query],
   );
+
+  const results = useMemo(() => allMatches.slice(0, 15), [allMatches]);
 
   return (
     <AnimatePresence>
@@ -71,10 +73,13 @@ export function SearchModal({ open, onClose, onQuickView, onAddToCart }: SearchM
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search hammers, SKU, weight (e.g. 1 kg, blue, sledge, plier)..."
+                placeholder={`Search all ${PRODUCTS.length} SKUs by name, SKU #01–#75, spec (e.g. 50 HRC, plumb bob, karni)...`}
                 aria-label="Search tools"
                 className="min-h-[40px] flex-1 bg-transparent text-sm text-[#0B1220] placeholder:text-slate-400 focus:outline-none dark:text-white"
               />
+              <span className="hidden text-xs font-semibold text-slate-400 tabular-nums sm:inline">
+                {allMatches.length} / {PRODUCTS.length}
+              </span>
               <button
                 type="button"
                 onClick={onClose}
@@ -88,7 +93,7 @@ export function SearchModal({ open, onClose, onQuickView, onAddToCart }: SearchM
             <div className="max-h-[60vh] overflow-y-auto p-3">
               {results.length === 0 ? (
                 <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                  No tools found for “{query}”. Try “Cross Pein”, “Sledge”, “Plier”, or “1 kg”.
+                  No tools found for “{query}”. Try “SKU #22”, “Cross Pein”, “Plumb Bob”, “Gurmala”, or “50 HRC”.
                 </p>
               ) : (
                 <ul className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -114,11 +119,14 @@ export function SearchModal({ open, onClose, onQuickView, onAddToCart }: SearchM
                         </div>
                         <div className="min-w-0">
                           <div className="truncate font-display text-sm font-bold text-[#0B1220] dark:text-white">
+                            <span className="mr-1.5 text-xs font-semibold text-[#1E5BFF] tabular-nums">
+                              {item.sku}
+                            </span>
                             {item.name}
                           </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">
-                            {item.sku} · {item.weightLabel} · B2C {formatInr(item.retailPriceInr)} /
-                            B2B {formatInr(item.wholesalePriceInr)}
+                          <div className="truncate text-xs text-slate-500 dark:text-slate-400">
+                            {item.categoryLabel} · {item.weightLabel} · MOQ {item.b2bMoq} · B2C{' '}
+                            {formatInr(item.retailPriceInr)}
                           </div>
                         </div>
                       </button>
