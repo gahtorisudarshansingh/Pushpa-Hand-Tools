@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pushpa Hand Tools (Pushpa®) — Drop-Forged Hand Tools Manufacturer Since 1990</title>
+  <meta name="description" content="Pushpa Hand Tools is an established drop-forging manufacturer and exporter in Jalandhar, Punjab (since 1990). 75 industrial hammers, axes, hoes, wrenches, and masonry tools for India and export markets.">
+  <meta property="og:title" content="Pushpa Hand Tools (Pushpa®) — Built in Jalandhar. Since 1990.">
+  <meta property="og:description" content="Drop-forged industrial and agricultural hand tools for India and export markets. 75 tools, 51–100 artisans, bulk B2B supply.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.pushpahandtools.in/">
+  <meta property="og:image" content="assets/media/hero-poster.webp">
+  <link rel="icon" href="assets/pushpa-crest.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Pushpa Hand Tools",
+    "alternateName": "Pushpa®",
+    "foundingDate": "1990",
+    "url": "https://www.pushpahandtools.in/",
+    "telephone": "+91-7942831730",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "32, Raja Garden, Basti Danishmanda",
+      "addressLocality": "Jalandhar",
+      "addressRegion": "Punjab",
+      "postalCode": "144002",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+  <script type="application/ld+json" id="productSchemaScript"></script>
+</head>
+<body>
+  <a href="#mainContent" class="sr-only">Skip to main content</a>
+
+  <!-- 2. Fixed 72px Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="Pushpa Hand Tools Home">
+        <img src="assets/pushpa-crest.png" alt="Pushpa® Crest" class="brand-crest" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Pushpa®</span>
+          <span class="brand-sub">Forged Tools Since 1990</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <div class="nav-item">
+          <button class="nav-tab" id="productsMenuBtn" type="button" aria-expanded="false" aria-controls="productsMegaMenu">
+            Products <span aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <a class="nav-tab" href="#manufacturing" data-nav-sec="manufacturing">Manufacturing</a>
+        <a class="nav-tab" href="#quality" data-nav-sec="quality">Quality</a>
+        <a class="nav-tab" href="#export" data-nav-sec="export">Export</a>
+        <a class="nav-tab" href="#heritage" data-nav-sec="heritage">Heritage</a>
+        <a class="nav-tab" href="#contact" data-nav-sec="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="link-action dl-cat-link" id="downloadCatalogueBtn" type="button">Download Catalogue</button>
+        <a href="#quote" class="btn btn-gold btn-sm" id="headerQuoteBtn">Request Quote (<span data-quote-count>0</span>)</a>
+        <button class="mobile-toggle" id="mobileMenuOpen" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mega-Menu -->
+    <div class="mega-menu" id="productsMegaMenu" role="region" aria-label="Product categories">
+      <div class="container">
+        <div class="mega-grid" id="megaMenuGrid"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button class="mobile-menu-close" id="mobileMenuClose" type="button" aria-label="Close menu">&times;</button>
+    <a class="mobile-nav-link" href="#categories">Products &amp; Categories</a>
+    <a class="mobile-nav-link" href="#catalogue">Full Catalogue (75 Tools)</a>
+    <a class="mobile-nav-link" href="#manufacturing">Manufacturing</a>
+    <a class="mobile-nav-link" href="#quality">Quality</a>
+    <a class="mobile-nav-link" href="#export">Export &amp; Markets</a>
+    <a class="mobile-nav-link" href="#heritage">Heritage</a>
+    <a class="mobile-nav-link" href="#quote">Request Quote</a>
+    <a class="mobile-nav-link" href="#contact">Contact</a>
+    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <button class="btn btn-ghost" id="mobileDlCatalogueBtn" type="button">Download Catalogue</button>
+      <a class="btn btn-gold" href="#quote" id="mobileQuoteCta">Request Quote (<span data-quote-count>0</span>)</a>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- 3. Hero with Cinematic Background Video (100vh) -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/media/hero-poster.webp" alt="Pushpa Hand Tools drop-forging workshop in Jalandhar" class="hero-poster-fallback">
+        <video class="hero-video active" id="heroVid1" autoplay muted loop playsinline preload="metadata" poster="assets/media/hero-poster.webp">
+          <source src="assets/media/hero-loop-1.webm" type="video/webm">
+          <source src="assets/media/hero-loop-1.mp4" type="video/mp4">
+        </video>
+        <video class="hero-video" id="heroVid2" autoplay muted loop playsinline preload="metadata" poster="assets/media/hero-poster.webp">
+          <source src="assets/media/hero-loop-2.webm" type="video/webm">
+          <source src="assets/media/hero-loop-2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="hero-body">
+        <div class="container">
+          <div class="hero-content">
+            <span class="eyebrow">Jalandhar Drop-Forging Manufacturer</span>
+            <h1>Built in Jalandhar. Since 1990.</h1>
+            <p class="hero-subhead">Drop-forged industrial and agricultural hand tools for India and export markets.</p>
+
+            <!-- 4. Auto-switching Series Label -->
+            <div class="series-rotator" id="seriesRotator" aria-label="Featured tool series">
+              <div class="series-rotator-top">
+                <div class="series-label-wrap">
+                  <button class="series-label-text" id="seriesLabelBtn" type="button">Series 01 — Drop-Forged Claw Hammers</button>
+                </div>
+                <div class="series-dots" id="seriesDots" role="tablist" aria-label="Series selector"></div>
+              </div>
+              <div class="series-progress-track" aria-hidden="true">
+                <div class="series-progress-bar" id="seriesProgressBar"></div>
+              </div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#catalogue" class="btn btn-gold">Explore Products</a>
+              <a href="#quote" class="btn btn-ghost">Request a Quote</a>
+              <button class="showreel-btn" id="playShowreelBtn" type="button">
+                <span class="showreel-icon" aria-hidden="true">&#9654;</span>
+                <span>Play showreel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <div class="trust-val">Established 1990</div>
+              <div class="trust-label">Jalandhar, Punjab manufacturing unit</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">75 Tools</div>
+              <div class="trust-label">Striking, cutting, clamping &amp; agri range</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">51–100 Artisans</div>
+              <div class="trust-label">Skilled forging &amp; finishing workforce</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-val">Export markets served</div>
+              <div class="trust-label">Pan-India, Uganda &amp; Nepal supply</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7A. Product Categories Grid -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Product Range</span>
+            <h2>Industrial &amp; Agricultural Categories</h2>
+            <p class="lead">Select a product line to filter the full catalogue or inspect individual specifications.</p>
+          </div>
+          <a href="#catalogue" class="btn btn-ghost">View All 75 Tools</a>
+        </div>
+        <div class="cat-grid" id="categoriesGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Product & Full Side-by-Side Product Detail View -->
+    <section class="section" id="product-detail">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Specification Viewer</span>
+            <h2>Featured Series &amp; Technical Specifications</h2>
+            <p class="lead">Inspect multi-angle studio photography alongside verified factory specifications and MOQ terms.</p>
+          </div>
+          <a href="#catalogue" class="link-action">Select another tool from catalogue ↓</a>
+        </div>
+
+        <div class="detail-panel" id="detailPanel" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 5B. Full Filterable Catalogue -->
+    <section class="section" id="catalogue">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Complete Catalogue</span>
+            <h2>75 Forged &amp; Fabricated Hand Tools</h2>
+            <p class="lead">Filter by category or search by tool type, handle style, or weight specification.</p>
+          </div>
+        </div>
+
+        <div class="catalogue-controls" data-reveal>
+          <div class="filter-tabs" id="catalogueTabs" role="tablist" aria-label="Filter tools by category"></div>
+          <label for="catalogueSearch" class="sr-only">Search tools</label>
+          <input type="search" id="catalogueSearch" class="catalogue-search" placeholder="Search tools, materials, or models...">
+        </div>
+
+        <div class="prod-grid" id="catalogueGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7B. Manufacturing Process (6 stages) -->
+    <section class="section" id="manufacturing">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Jalandhar Facility</span>
+            <h2>Six-Stage Drop-Forging Process</h2>
+            <p class="lead">Every tool head is produced in-house from raw carbon steel stock to final surface finish and handle assembly.</p>
+          </div>
+          <button class="btn btn-ghost" id="mfgShowreelBtn" type="button">Open Factory Showreel</button>
+        </div>
+
+        <div class="process-grid" data-reveal>
+          <article class="process-card">
+            <div class="process-media">
+              <video autoplay muted loop playsinline preload="none" poster="assets/media/forge-furnace.webp">
+                <source src="assets/media/hero-loop-1.webm" type="video/webm">
+                <source src="assets/media/hero-loop-1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="process-body">
+              <span class="process-step">01 • FORGING</span>
+              <h3>Closed-Die Drop Forging</h3>
+              <p>High-carbon steel billets are heated above 1,100°C and drop-forged under heavy presses for continuous metallurgical grain flow.</p>
+            </div>
+          </article>
+
+          <article class="process-card">
+            <div class="process-media">
+              <img src="assets/media/forge-furnace.webp" alt="Red-hot steel billet inside heating furnace" loading="lazy">
+            </div>
+            <div class="process-body">
+              <span class="process-step">02 • HEAT TREATMENT</span>
+              <h3>Controlled Quench &amp; Temper</h3>
+              <p>Striking faces and working edges are induction-hardened to 45–52 HRC while keeping the eye ductile under heavy load.</p>
+            </div>
+          </article>
+
+          <article class="process-card">
+            <div class="process-media">
+              <video autoplay muted loop playsinline preload="none" poster="assets/media/forge-anvil.webp">
+                <source src="assets/media/hero-loop-2.webm" type="video/webm">
+                <source src="assets/media/hero-loop-2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="process-body">
+              <span class="process-step">03 • GRINDING</span>
+              <h3>Face &amp; Bevel Machining</h3>
+              <p>Precision belt and wheel grinding establishes square striking crowns, chamfered edges, and clean nail-puller claw slots.</p>
+            </div>
+          </article>
+
+          <article class="process-card">
+            <div class="process-media">
+              <img src="assets/tools/machinist-hammer-head-chrome.webp" alt="Polished steel hammer head finish" loading="lazy" style="object-fit:contain; padding:24px; background:#141412;">
+            </div>
+            <div class="process-body">
+              <span class="process-step">04 • FINISHING</span>
+              <h3>Powder Coat &amp; Polishing</h3>
+              <p>Heads receive industrial epoxy powder coating, black oxide, or mirror-polished cheeks for site corrosion resistance.</p>
+            </div>
+          </article>
+
+          <article class="process-card">
+            <div class="process-media">
+              <img src="assets/tools/claw-hammer-red.webp" alt="Fitted claw hammer with ergonomic grip" loading="lazy" style="object-fit:contain; padding:24px; background:#141412;">
+            </div>
+            <div class="process-body">
+              <span class="process-step">05 • HANDLE FITTING</span>
+              <h3>Timber, Pipe &amp; Fiber Assembly</h3>
+              <p>Seasoned hardwood, tubular steel pipe, or fiberglass shafts are hydraulically seated and wedged into tapered head eyes.</p>
+            </div>
+          </article>
+
+          <article class="process-card">
+            <div class="process-media">
+              <img src="assets/media/forge-anvil.webp" alt="Craftsman inspecting forged tool on anvil" loading="lazy">
+            </div>
+            <div class="process-body">
+              <span class="process-step">06 • QUALITY CHECK</span>
+              <h3>Batch Dimensional Audit</h3>
+              <p>Final visual, weight tolerance, balance, and handle-retention inspection before carton or bulk export packing.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7C. Quality & Company Details -->
+    <section class="section" id="quality">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Inspection &amp; Compliance</span>
+            <h2>Quality Control &amp; Statutory Profile</h2>
+            <p class="lead">In-house metallurgical and dimensional verification backed by full Indian trade and export registration.</p>
+          </div>
+        </div>
+
+        <div class="quality-grid" data-reveal>
+          <div class="test-list">
+            <div class="test-card">
+              <h3>Hardness Verification</h3>
+              <p>Working faces and chisels are checked for target 45–52 HRC hardness to prevent mushrooming or brittle edge fracture.</p>
+            </div>
+            <div class="test-card">
+              <h3>Weight &amp; Eye Alignment</h3>
+              <p>Every forged head batch is checked against stated gram/LB weight specs and center-bore alignment for straight handle seating.</p>
+            </div>
+            <div class="test-card">
+              <h3>Finish &amp; Rust Protection</h3>
+              <p>Powder-coated, enamel, and nickel/chrome plated batches undergo surface adhesion and coating coverage checks prior to dispatch.</p>
+            </div>
+            <div class="test-card">
+              <h3>Manufacturing Warranty</h3>
+              <p>Standard Pushpa® tools carry a 6-month to 1-year warranty against manufacturing defects as stated per SKU specification.</p>
+            </div>
+          </div>
+
+          <aside class="company-details-box" aria-label="Company registration details">
+            <span class="eyebrow">Company Details</span>
+            <h3 style="margin-bottom: 14px;">Statutory Registration</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Legal Name</th><td>Pushpa Hand Tools</td></tr>
+                <tr><th>Firm Type</th><td>Sole Proprietorship</td></tr>
+                <tr><th>GSTIN</th><td>03AGMPD3685J1ZA</td></tr>
+                <tr><th>GST Reg. Date</th><td>01-07-2017</td></tr>
+                <tr><th>Import Export Code</th><td>AGMPD3685J</td></tr>
+                <tr><th>Banker</th><td>HDFC Bank</td></tr>
+                <tr><th>Location</th><td>Jalandhar, Punjab, India</td></tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7D. Heritage -->
+    <section class="section" id="heritage">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Established 1990</span>
+            <h2>Three Decades of Forging in Jalandhar</h2>
+            <p class="lead">Led by Rajesh Dhawan and CEO Chirag Dhawan, Pushpa Hand Tools has grown into a dedicated 51–100 person manufacturing operation.</p>
+          </div>
+        </div>
+
+        <div class="heritage-grid" data-reveal>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">1990</div>
+              <h3>Foundation in Jalandhar</h3>
+              <p>Established in Basti Danishmanda, Jalandhar — Punjab's historic hand-tool hub — focusing on forged hammers and masonry heads.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2000s</div>
+              <h3>Expanded Tooling &amp; Handle Lines</h3>
+              <p>Added pipe wrenches, bench vices, cutting chisels, hacksaw frames, and agricultural hoes under the registered Pushpa® mark.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2017</div>
+              <h3>Formal Export &amp; GST Integration</h3>
+              <p>Registered under GST (03AGMPD3685J1ZA) and Import Export Code (AGMPD3685J) to serve regional wholesale and overseas buyers.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Today</div>
+              <h3>75 Tools • 51–100 Artisans</h3>
+              <p>Operating at 32, Raja Garden with consistent pan-India road logistics and export dispatches to Uganda and Nepal.</p>
+            </div>
+          </div>
+
+          <div class="heritage-media">
+            <img src="assets/media/forge-anvil.webp" alt="Master blacksmith shaping heated steel on anvil at Pushpa Hand Tools" loading="lazy">
+            <div class="heritage-caption">
+              Pushpa Hand Tools leadership: <strong>Rajesh Dhawan</strong> &amp; <strong>Chirag Dhawan (CEO)</strong> — 32, Raja Garden, Basti Danishmanda, Jalandhar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7E. Export & Markets -->
+    <section class="section" id="export">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Distribution &amp; Logistics</span>
+            <h2>Export &amp; Domestic Markets Served</h2>
+            <p class="lead">Direct road dispatch across India and consolidated export packing for overseas hardware distributors.</p>
+          </div>
+        </div>
+
+        <div class="export-grid" data-reveal>
+          <div class="export-regions">
+            <div class="region-card">
+              <h3>Pan-India Wholesale Supply</h3>
+              <p>Regular dispatches by road transport across Uttar Pradesh, Gujarat, Tamil Nadu, Maharashtra, Odisha, Bihar, Assam, Rajasthan, and Punjab.</p>
+            </div>
+            <div class="region-card">
+              <h3>Uganda &amp; East Africa</h3>
+              <p>Export-grade bulk packing for stone-breaking hammers, sledge hammers, digging hoes, mattocks, and forged hammer heads.</p>
+            </div>
+            <div class="region-card">
+              <h3>Nepal &amp; Cross-Border Trade</h3>
+              <p>Consistent cross-border road supply of construction claw hammers, plumb bobs, chisels, and masonry trowels.</p>
+            </div>
+            <div class="region-card">
+              <h3>Packing &amp; Dispatch Standards</h3>
+              <p>Supplied in heavy-duty poly-lined bags, corrugated cartons, and palletized master boxes tailored to buyer MOQ (cash, cheque, DD, or bank wire).</p>
+            </div>
+          </div>
+
+          <div class="export-map-box">
+            <span class="eyebrow">Active Trade Corridors</span>
+            <img
+              src="assets/media/trade-corridors-map.webp"
+              alt="Active trade corridors map highlighting Jalandhar hub, Pan-India distribution, Nepal, and Uganda"
+              loading="lazy"
+              style="width:100%; height:auto; border-radius:8px; border:1px solid var(--border); display:block;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7F. Reviews (Calm Manual Carousel, Real Published Buyer Reviews) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">Buyer Feedback</span>
+            <h2>Verified Trade Reviews</h2>
+            <p class="lead">Published ratings and feedback from hardware buyers across India on pushpahandtools.in.</p>
+          </div>
+        </div>
+
+        <div class="reviews-box" data-reveal>
+          <div class="review-slide active">
+            <p class="review-quote">“Good range of hand tools with best quality.”</p>
+            <div class="review-author"><strong>Rahul Popli</strong> — Verified Buyer, India • Hand Tools Range</div>
+          </div>
+          <div class="review-slide">
+            <p class="review-quote">“Rated 5 out of 5 stars for Hammer Heads supply and finish quality.”</p>
+            <div class="review-author"><strong>Rashid Khan</strong> — Bareilly, Uttar Pradesh, India • Hammer Heads</div>
+          </div>
+          <div class="review-slide">
+            <p class="review-quote">“Rated 5 out of 5 stars across Quality, Response, and Delivery for GI Pipe Claw Hammers and Machinist Hammer Heads.”</p>
+            <div class="review-author"><strong>Akash Ardeshna &amp; Harshit Darbar</strong> — Bharuch (Gujarat) &amp; Chennai (Tamil Nadu), India</div>
+          </div>
+
+          <div class="review-nav">
+            <button class="btn btn-ghost btn-sm" id="reviewPrev" type="button" aria-label="Previous review">Previous</button>
+            <button class="btn btn-ghost btn-sm" id="reviewNext" type="button" aria-label="Next review">Next</button>
+            <span id="reviewCounter" style="font-size:13px; color:var(--muted); margin-left:8px;">1 / 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7G. CTA Band -->
+    <section class="cta-band" aria-label="Bulk quotation prompt">
+      <div class="container cta-band-inner" data-reveal>
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">Bulk Supply &amp; OEM Enquiries</span>
+          <h2>Planning a bulk order? Request a quote.</h2>
+        </div>
+        <a href="#quote" class="btn btn-gold">Request a Quote</a>
+      </div>
+    </section>
+
+    <!-- 6 & 7H. Request a Quote & Contact Section (Full on-page flow) -->
+    <section class="section" id="quote">
+      <div class="container">
+        <div class="section-header" id="contact" data-reveal>
+          <div class="section-header-copy">
+            <span class="eyebrow">B2B Quotation &amp; Factory Desk</span>
+            <h2>Request a Quote &amp; Contact</h2>
+            <p class="lead">Review your selected SKUs, specify target quantities, and download a formal quote summary PDF or contact our Jalandhar office directly.</p>
+          </div>
+        </div>
+
+        <div class="quote-grid" data-reveal>
+          <div class="quote-panel">
+            <h3 style="margin-bottom:16px;">Selected Products for Quotation</h3>
+            <div class="quote-list" id="quoteList"></div>
+
+            <form id="quoteForm" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="qName">Full Name *</label>
+                <input id="qName" name="name" type="text" required placeholder="Your full name">
+              </div>
+              <div class="form-field">
+                <label for="qCompany">Company / Store Name *</label>
+                <input id="qCompany" name="company" type="text" required placeholder="Company or distributor name">
+              </div>
+              <div class="form-field">
+                <label for="qCountry">Country / State *</label>
+                <input id="qCountry" name="country" type="text" required placeholder="e.g. India (Maharashtra), Uganda, Nepal">
+              </div>
+              <div class="form-field">
+                <label for="qPhone">Phone / Email *</label>
+                <input id="qPhone" name="contact" type="text" required placeholder="+91... or email@company.com">
+              </div>
+              <div class="form-field">
+                <label for="qInterest">Primary Product Interest</label>
+                <select id="qInterest" name="interest">
+                  <option value="Mixed Catalogue / Selected SKUs">Selected Quote Items / Mixed Catalogue</option>
+                  <option value="Claw &amp; Carpenter Hammers">Claw &amp; Carpenter Hammers</option>
+                  <option value="Sledge &amp; Machinist Hammers">Sledge &amp; Machinist Hammers</option>
+                  <option value="Forged Hammer Heads">Forged Hammer Heads</option>
+                  <option value="Wrenches, Pliers &amp; Vices">Wrenches, Pliers &amp; Vices</option>
+                  <option value="Garden, Agri &amp; Masonry Tools">Garden, Agri &amp; Masonry Tools</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="qQty">Estimated Total Quantity</label>
+                <input id="qQty" name="quantity" type="text" placeholder="e.g. 500 – 2,000 pieces">
+              </div>
+              <div class="form-field full">
+                <label for="qMsg">Specifications / Packing Requirements</label>
+                <textarea id="qMsg" name="message" rows="3" placeholder="Head weights, handle preference (wood, pipe, fiberglass), branding, or destination port."></textarea>
+              </div>
+              <div class="form-field full" style="flex-direction:row; flex-wrap:wrap; gap:12px; align-items:center; margin-top:4px;">
+                <button type="submit" class="btn btn-gold">Download Quote Summary PDF</button>
+                <a href="tel:+917942831730" class="btn btn-ghost">Call +91 79428 31730</a>
+                <a href="https://wa.me/917942831730" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp Enquiry</a>
+              </div>
+            </form>
+          </div>
+
+          <aside class="contact-panel" aria-label="Factory contact information">
+            <span class="eyebrow">Direct Factory Office</span>
+            <h3>Pushpa Hand Tools</h3>
+            <p style="font-size:15px; color:var(--muted); margin:10px 0 18px;">
+              32, Raja Garden, Basti Danishmanda,<br>
+              Jalandhar – 144002, Punjab, India
+            </p>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Key Contact</th><td>Chirag Dhawan (CEO)</td></tr>
+                <tr><th>Telephone</th><td><a href="tel:+917942831730">07942831730</a></td></tr>
+                <tr><th>Email</th><td><a href="mailto:sales@pushpahandtools.in">sales@pushpahandtools.in</a></td></tr>
+                <tr><th>Website</th><td><a href="https://www.pushpahandtools.in/" target="_blank" rel="noopener">pushpahandtools.in</a></td></tr>
+                <tr><th>Retail Enquiries</th><td><a href="https://wa.me/917942831730" target="_blank" rel="noopener">WhatsApp / Call Desk</a></td></tr>
+              </tbody>
+            </table>
+
+            <iframe
+              class="map-frame"
+              title="Pushpa Hand Tools Jalandhar location map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=75.535%2C31.300%2C75.595%2C31.345&layer=mapnik&marker=31.322%2C75.565">
+            </iframe>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="brand-link" style="margin-bottom:14px;">
+            <img src="assets/pushpa-crest.png" alt="Pushpa®" class="brand-crest" width="36" height="36">
+            <span class="brand-text">
+              <span class="brand-name">Pushpa®</span>
+              <span class="brand-sub">Forged Tools Since 1990</span>
+            </span>
+          </a>
+          <p style="font-size:14px; color:var(--muted); max-width:300px; margin:12px 0 0;">
+            Manufacturer and exporter of drop-forged hammers, hammer heads, cutting tools, wrenches, and agricultural implements in Jalandhar, Punjab.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#catalogue" data-footer-cat="claw-hammers">Claw Hammers</a></li>
+            <li><a href="#catalogue" data-footer-cat="sledge-machinist">Sledge &amp; Machinist</a></li>
+            <li><a href="#catalogue" data-footer-cat="hammer-heads">Hammer Heads</a></li>
+            <li><a href="#catalogue" data-footer-cat="wrenches-vices">Wrenches &amp; Vices</a></li>
+            <li><a href="#catalogue" data-footer-cat="garden-masonry">Garden &amp; Masonry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#manufacturing">Manufacturing</a></li>
+            <li><a href="#quality">Quality Control</a></li>
+            <li><a href="#heritage">Heritage (1990)</a></li>
+            <li><a href="#export">Export &amp; Markets</a></li>
+            <li><a href="#reviews">Buyer Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#product-detail">Technical Specs</a></li>
+            <li><a href="#quote">Request Quote</a></li>
+            <li><button class="link-action" id="footerDlCat" type="button" style="padding:0; font-size:14px; color:var(--muted);">Download Catalogue</button></li>
+            <li><a href="https://wa.me/917942831730" target="_blank" rel="noopener">WhatsApp Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>32, Raja Garden, Basti Danishmanda</li>
+            <li>Jalandhar – 144002, Punjab, India</li>
+            <li><a href="tel:+917942831730">Tel: 07942831730</a></li>
+            <li><a href="mailto:sales@pushpahandtools.in">sales@pushpahandtools.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyYear">2026</span> Pushpa Hand Tools. All rights reserved.</div>
+        <div style="display:flex; gap:18px; align-items:center;">
+          <a href="#legalInfo" id="togglePrivacyBtn">Privacy &amp; Terms</a>
+          <a href="#hero" id="backToTopBtn">Back to top ↑</a>
+        </div>
+      </div>
+
+      <div class="legal-details" id="legalInfo" hidden>
+        <strong>Privacy &amp; Terms of Supply:</strong> Quotation requests submitted through this website are used solely by Pushpa Hand Tools for preparing industrial price quotes, MOQ schedules, and export documentation. All specifications and MOQs are subject to final order confirmation from our Jalandhar factory.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox 1: Product Image Lightbox -->
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Product image viewer">
+    <button class="lb-btn lb-close" id="imgLbClose" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="imgLbPrev" type="button" aria-label="Previous image">&#8249;</button>
+    <div class="lb-box">
+      <div class="lb-media-wrap">
+        <img id="imgLbImg" src="" alt="">
+      </div>
+      <div class="lb-meta">
+        <strong id="imgLbTitle"></strong>
+        <span id="imgLbCount"></span>
+      </div>
+      <div class="lb-thumbs" id="imgLbThumbs"></div>
+    </div>
+    <button class="lb-btn lb-next" id="imgLbNext" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <!-- Lightbox 2: Factory Showreel Video Lightbox -->
+  <div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Factory showreel video viewer">
+    <button class="lb-btn lb-close" id="vidLbClose" type="button" aria-label="Close video viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="vidLbPrev" type="button" aria-label="Previous video">&#8249;</button>
+    <div class="lb-box">
+      <div class="lb-media-wrap">
+        <video id="vidLbPlayer" controls autoplay muted playsinline></video>
+      </div>
+      <div class="lb-meta">
+        <strong id="vidLbTitle"></strong>
+        <span id="vidLbCount"></span>
+      </div>
+    </div>
+    <button class="lb-btn lb-next" id="vidLbNext" type="button" aria-label="Next video">&#8250;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js?v=9"></script></script></script>
+</body>
+</html>

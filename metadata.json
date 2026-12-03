@@ -1,0 +1,6 @@
+{
+  "name": "Pushpa Hand Tools",
+  "description": "Forged in Punjab. Trusted Worldwide. Manufacturer and wholesale supplier of drop-forged hammers, hammer heads, pliers, wrenches, and industrial hand tools from Jalandhar, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

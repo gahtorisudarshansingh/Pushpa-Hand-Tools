@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-stat: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #060a14;
+  --color-navy-900: #0b1220;
+  --color-navy-800: #131d33;
+  --color-navy-700: #1c2a47;
+  --color-pushpa-blue: #1e5bff;
+  --color-pushpa-blue-dark: #1545cc;
+  --color-forge-orange: #ff6b1a;
+  --color-forge-orange-dark: #e0560d;
+  --color-surface-light: #f6f8fb;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1e5bff;
+    outline-offset: 2px;
+  }
+}
+
+/* Marquee animation — GPU compositor-only transform */
+@keyframes pushpa-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: pushpa-marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle anvil spark particles in dark hero */
+@keyframes spark-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--spark-x, 24px), var(--spark-y, -90px), 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.spark-dot {
+  animation: spark-rise var(--spark-dur, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--spark-delay, 0s);
+}
+
+/* Hide horizontal scrollbar on mobile scroll-snap strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion across all CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .spark-dot {
+    animation: none !important;
+  }
+}
